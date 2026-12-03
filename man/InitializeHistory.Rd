@@ -7,7 +7,7 @@
 InitializeHistory()
 }
 \value{
-A `data.frame()` with four columns: 'Process', 'Step', 'Parameter'
+A `data.frame()` with four columns: 'Step', 'Substep', 'Parameter'
 and 'Value'
 }
 \description{

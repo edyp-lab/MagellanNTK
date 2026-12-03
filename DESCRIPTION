@@ -1,8 +1,8 @@
 Package: MagellanNTK
 Type: Package
 Title: Configurable Shiny data-analysis workflows
-Version: 0.99.34
-Date: 2026-09-07
+Version: 1.1.1
+Date: 2026-12-03
 Authors@R: 
     c(person(given = "Samuel", family = "Wieczorek",
       email = "samuel.wieczorek@cea.fr", role = c("aut"),

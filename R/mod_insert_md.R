@@ -39,22 +39,37 @@ insert_md_ui <- function(id) {
 #'
 #' @export
 #'
-insert_md_server <- function(id,
-                             url) {
+insert_md_server <- function(id, url) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
-
+    
     output$insertMD <- renderUI({
       tryCatch(
         {
-          includeMarkdown(readLines(url))
+          path <- url
+          
+          # Run the R chunks / inline code only for Rmd files
+          if (tolower(tools::file_ext(path)) == "rmd") {
+            out_dir <- tempfile("md_")
+            dir.create(out_dir)
+            md_out <- file.path(out_dir, "out.md")
+            
+            knitr::knit(
+              input  = path,
+              output = md_out,
+              quiet  = TRUE,
+              envir  = new.env(parent = globalenv())
+            )
+            path <- md_out
+          }
+          
+          includeMarkdown(path)
         },
         warning = function(w) {
-          tags$p("URL not found<br>", conditionMessage(w))
-        }, error = function(e) {
-          shinyjs::info(paste("URL not found:", conditionMessage(e), sep = " "))
-        }, finally = {
-          # cleanup-code
+          tags$p(tags$b("URL not found"), tags$br(), conditionMessage(w))
+        },
+        error = function(e) {
+          shinyjs::info(paste("URL not found:", conditionMessage(e)))
         }
       )
     })

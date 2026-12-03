@@ -41,6 +41,7 @@ process_layout <- function(session, ns, sidebar, content) {
 process_layout_process <- function(session, ns, sidebar, content) {
   div(
     div(
+      class = "process_layout_process_sidebar",
       style = paste0(
         "background-color: ", MagellanNTK::default_theme(
           session$userData$usermod
@@ -73,6 +74,7 @@ process_layout_process <- function(session, ns, sidebar, content) {
 process_layout_pipeline <- function(session, ns, sidebar, content) {
   div(
     div(
+      class = "process_layout_pipeline_sidebar",
       style = paste0(
         "background-color: ", MagellanNTK::default_theme(
           session$userData$usermod

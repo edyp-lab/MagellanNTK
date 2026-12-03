@@ -10,9 +10,10 @@
 #' (TRUE) the verbose mode for logs.
 #' @param usermod A `character()` to specifies the running mode of MagellanNTK:
 #' 'user' (default) or 'dev'. 
-#' @param ... Additional parameters
 #' @param sidebarSize The width of the sidebar. Available values are 'small',
 #' 'medium', 'large'
+#' @param addCSS File path for additional CSS
+#' @param ... Additional parameters
 #'
 #' @name magellanNTK
 #'
@@ -39,14 +40,14 @@ options(
 #'
 #' @export
 #'
-MagellanNTK_ui <- function(id, sidebarSize = "medium") {
+MagellanNTK_ui <- function(id, sidebarSize = "medium", addCSS = NULL) {
   ns <- NS(id)
   .size <- switch(sidebarSize,
     small = "150px",
     medium = "300px",
     large = "400px"
   )
-  mainapp_ui(id = ns("mainapp_module"), size = .size)
+  mainapp_ui(id = ns("mainapp_module"), size = .size, addCSS = addCSS)
 }
 
 #' @rdname magellanNTK
@@ -92,6 +93,7 @@ MagellanNTK <- function(workflow.path = NULL,
                         verbose = FALSE,
                         usermod = "user",
                         sidebarSize = "medium",
+                        addCSS = NULL,
                         ...) {
   if (is.null(workflow.path)) {
     warning("workflow.path is NULL. Abort...")
@@ -112,8 +114,8 @@ MagellanNTK <- function(workflow.path = NULL,
   }
 
   source_shinyApp_files()
-
-  ui <- MagellanNTK_ui("infos", sidebarSize = sidebarSize)
+  
+  ui <- MagellanNTK_ui("infos", sidebarSize = sidebarSize, addCSS = addCSS)
   # nocov start
   server <- function(input, output, session) {
     MagellanNTK_server("infos",

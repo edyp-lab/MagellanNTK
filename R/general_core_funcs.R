@@ -94,7 +94,7 @@ SetHistory <- function(obj.se, history) {
 #' @description This function returns the indice of the last validated step
 #' before the current step.
 #'
-#' @return A `data.frame()` with four columns: 'Process', 'Step', 'Parameter'
+#' @return A `data.frame()` with four columns: 'Step', 'Substep', 'Parameter'
 #' and 'Value'
 #'
 #' @examples

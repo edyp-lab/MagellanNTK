@@ -246,7 +246,8 @@ nav_single_process_server <- function(
     })
     # nocov end
     output$background_ui <- renderUI({
-      div(style = paste0(
+      div(class = "background_sidebar",
+          style = paste0(
         "background-color: ", MagellanNTK::default_theme(session$userData$usermod)$bgcolor_pipeline_sidebar, "; 
       border-right: ", default_layout$line_width, "px solid ", default_layout$line_color, "; 
       margin-left: -100px; width: 354px; height:100%; position:fixed; z-index:-1;"))
@@ -260,6 +261,7 @@ nav_single_process_server <- function(
         width = "350px",
         # sidebar style, containing info for the process
         # (timeline, buttons, parameters)
+        class = "process_panel",
         style = paste0(
           "position : absolute; ",
           "background-color: ",
@@ -286,6 +288,7 @@ nav_single_process_server <- function(
 
     output$process_btns_ui <- renderUI({
       div(
+        class = "process_btns",
         style = paste0(
           "
         display: flex; ",
@@ -528,6 +531,7 @@ nav_single_process_server <- function(
       )
 
       div(
+        class = "testTL", 
         style = paste0(
           "background-color: ", MagellanNTK::default_theme(
             session$userData$usermod

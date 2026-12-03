@@ -14,6 +14,7 @@
 #' @param usermod A `character()` to specifies the running mode of MagellanNTK:
 #' 'user' (default) or 'dev'.
 #' @param size The width of the sidebar.in pixels
+#' @param addCSS File path for additional CSS
 #'
 #' @return A shiny App
 #'
@@ -36,12 +37,15 @@ NULL
 #'
 #' @export
 #'
-mainapp_ui <- function(id, session, size = "300px") {
+mainapp_ui <- function(id, session, size = "300px", addCSS = NULL) {
   ns <- NS(id)
   includeCSS(file.path(
     system.file("www/css", package = "MagellanNTK"),
     "MagellanNTK.css"
   ))
+  if (!is.null(addCSS)) {
+    includeCSS(addCSS)
+  }
   addResourcePath("www", system.file("www/images", package = "MagellanNTK"))
   bs4Dash::dashboardPage(
     preloader = list(
@@ -74,6 +78,9 @@ mainapp_ui <- function(id, session, size = "300px") {
         system.file("www/css", package = "MagellanNTK"),
         "MagellanNTK.css"
       )),
+      if (!is.null(addCSS)) {
+        includeCSS(addCSS)
+      },
       bs4Dash::tabItems(
         bs4Dash::tabItem(
           tabName = "Home",

@@ -7,7 +7,7 @@
 \alias{mainapp}
 \title{mod_main_page_ui and mod_loading_page_server}
 \usage{
-mainapp_ui(id, session, size = "300px")
+mainapp_ui(id, session, size = "300px", addCSS = NULL)
 
 mainapp_server(
   id,
@@ -29,6 +29,8 @@ mainapp(usermod = "user")
 \item{session}{shiny internal}
 
 \item{size}{The width of the sidebar.in pixels}
+
+\item{addCSS}{File path for additional CSS}
 
 \item{workflow.name}{A `character()` which is the name of the pipeline to
 launch and run whithin the framework of MagellanNTK. It designs the name of

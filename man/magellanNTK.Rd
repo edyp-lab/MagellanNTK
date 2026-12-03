@@ -7,7 +7,7 @@
 \alias{MagellanNTK}
 \title{Main Shiny application}
 \usage{
-MagellanNTK_ui(id, sidebarSize = "medium")
+MagellanNTK_ui(id, sidebarSize = "medium", addCSS = NULL)
 
 MagellanNTK_server(
   id,
@@ -27,6 +27,7 @@ MagellanNTK(
   verbose = FALSE,
   usermod = "user",
   sidebarSize = "medium",
+  addCSS = NULL,
   ...
 )
 }
@@ -35,6 +36,8 @@ MagellanNTK(
 
 \item{sidebarSize}{The width of the sidebar. Available values are 'small',
 'medium', 'large'}
+
+\item{addCSS}{File path for additional CSS}
 
 \item{workflow.path}{A `character()` which is the path to the directory which
 contains the files and directories of the pipeline.}

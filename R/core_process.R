@@ -157,6 +157,7 @@ nav_process_server <- function(
 
     output$process_btns_ui <- renderUI({
       div(
+        class = "process_btns",
         style = paste0(
           "
         display: flex; ",
@@ -397,6 +398,7 @@ nav_process_server <- function(
       )
 
       div(
+        class = "testTL",
         style = paste0(
           "background-color: ", MagellanNTK::default_theme(
             session$userData$usermod

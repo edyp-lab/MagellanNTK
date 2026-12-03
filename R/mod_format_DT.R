@@ -150,6 +150,7 @@ format_DT_server <- function(
           dom = dom,
           columnDefs = GetColumnDefs(),
           scrollY = TRUE,
+          scrollX = TRUE,
           paging = FALSE
         )
       )

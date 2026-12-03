@@ -165,7 +165,8 @@ nav_pipeline_server <- function(
     tmp.return <- reactiveValues()
     
     output$background_ui <- renderUI({
-      div(style = paste0(
+      div(class = "background_sidebar",
+          style = paste0(
       "background-color: ", MagellanNTK::default_theme(session$userData$usermod)$bgcolor_pipeline_sidebar, "; 
       border-right: ", default_layout$line_width, "px solid ", default_layout$line_color, "; 
       margin-left: -100px; width: 354px; height:100%; position:fixed; z-index:-1;"))
@@ -177,6 +178,7 @@ nav_pipeline_server <- function(
         top = default_layout$top_pipeline_sidebar,
         height = default_layout$height_pipeline_sidebar,
         width = default_layout$width_pipeline_sidebar,
+        class = "pipeline_panel",
         style = paste0(
           "position : absolute; ",
           "background-color: ",
@@ -203,6 +205,7 @@ nav_pipeline_server <- function(
     # the navigation buttons, the timeline and the EDA button for a pipeline
     output$pipeline_tl_btn_ui <- renderUI({
       div(
+        class = "pipeline_tl_btn",
         style = paste0(
           "padding-left: ", default_layout$left_pipeline_timeline,
           "px; margin-top: -15px;",
@@ -210,6 +213,7 @@ nav_pipeline_server <- function(
           "background-color: red;"
         ),
         fluidRow(
+          class = "pipeline_tl_btn_row",
           style = paste0(
             "background-color: ",
             MagellanNTK::default_theme(
