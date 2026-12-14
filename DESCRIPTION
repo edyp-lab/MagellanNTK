@@ -10,7 +10,9 @@ Authors@R:
       person(given = "Thomas", family ="Burger",
       email = "thomas.burger@cea.fr", role = c("aut")),
       person(given = "Manon", family ="Gaudin",
-      email = "manon.gaudin@cea.fr", role = c("cre","aut"))
+      email = "manon.gaudin@cea.fr", role = c("cre","ctb")),
+      person(given = "Cyril", family = "Ariztegui",
+      email = "cyril.ariztegui@cea.fr", role = c("ctb"))
       )
 Description: MagellanNTK (Magellan Navigation ToolKit) is a collection of Shiny 
     modules which provide the basis for a generic workflow manager for data 
